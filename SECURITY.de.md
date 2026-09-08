@@ -19,7 +19,7 @@ Vorgefertigte `apk`-Artefakte werden von GitHub Actions aus den Quellen dieses R
 
 ```sh
 # Prüfsumme wird mit jedem Release veröffentlicht
-sha256sum netbird-0.77.1-r1_x86_64.apk
+sha256sum netbird-0.78.1-r1_x86_64.apk
 
 # Paketinhalt ansehen
 apk manifest /tmp/netbird.apk        # auf dem Router

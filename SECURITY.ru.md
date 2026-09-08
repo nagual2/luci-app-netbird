@@ -19,7 +19,7 @@
 
 ```sh
 # контрольная сумма публикуется вместе с каждым релизом
-sha256sum netbird-0.77.1-r1_x86_64.apk
+sha256sum netbird-0.78.1-r1_x86_64.apk
 
 # содержимое пакета
 apk manifest /tmp/netbird.apk        # на роутере

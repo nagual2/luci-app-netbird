@@ -1,8 +1,8 @@
-# netbird 0.77.1 für OpenWrt 25.x
+# netbird 0.78.1 für OpenWrt 25.x
 
 [English](README.md) | [Русский](README.ru.md) | **Deutsch**
 
-Eigenständiges OpenWrt-Paket, extrahiert aus [openwrt/packages `net/netbird`](https://github.com/openwrt/packages/tree/master/net/netbird), mit aktualisierter Version auf Upstream **[v0.77.1](https://github.com/netbirdio/netbird/releases/tag/v0.77.1)**.
+Eigenständiges OpenWrt-Paket, extrahiert aus [openwrt/packages `net/netbird`](https://github.com/openwrt/packages/tree/master/net/netbird), mit aktualisierter Version auf Upstream **[v0.78.1](https://github.com/netbirdio/netbird/releases/tag/v0.78.1)**.
 
 Fertige `apk`-Pakete finden sich in den [Releases](../../releases).
 
@@ -64,14 +64,14 @@ Stand der Synchronisation und offener PR: siehe [UPSTREAM.md](UPSTREAM.md).
 
 | Zweig | Standard-Version | Dieses Repo |
 |---|---|---|
-| openwrt-25.12 | 0.73.2 | **0.77.1-1** |
+| openwrt-25.12 | 0.73.2 | **0.78.1-1** |
 
 ## Getestet
 
 | Phase | Umgebung |
 |---|---|
 | Kompilieren | OpenWrt SDK 25.12.5, x86_64 + mediatek/filogic (aarch64_cortex-a53) |
-| Ausführen | OpenWrt 25.12.4 x86_64 VM: Upgrade 0.66.2 → 0.77.1, procd-Dienst läuft, CLI/Daemon melden 0.77.1 |
+| Ausführen | OpenWrt 25.12.4 x86_64 VM: Upgrade → 0.78.1, procd-Dienst läuft, CLI/Daemon melden 0.78.1 |
 
 ## Lizenz
 

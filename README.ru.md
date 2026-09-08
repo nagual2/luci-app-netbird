@@ -1,8 +1,8 @@
-# netbird 0.77.1 для OpenWrt 25.x
+# netbird 0.78.1 для OpenWrt 25.x
 
 [English](README.md) | **Русский** | [Deutsch](README.de.md)
 
-Автономный пакет OpenWrt, выделенный из [openwrt/packages `net/netbird`](https://github.com/openwrt/packages/tree/master/net/netbird) с обновлением версии до апстримной **[v0.77.1](https://github.com/netbirdio/netbird/releases/tag/v0.77.1)**.
+Автономный пакет OpenWrt, выделенный из [openwrt/packages `net/netbird`](https://github.com/openwrt/packages/tree/master/net/netbird) с обновлением версии до апстримной **[v0.78.1](https://github.com/netbirdio/netbird/releases/tag/v0.78.1)**.
 
 Готовые `apk`-пакеты — в разделе [Releases](../../releases).
 
@@ -64,14 +64,14 @@ CI собирает обе архитектуры на каждый push в `mai
 
 | Ветка | Стоковая версия | Этот репо |
 |---|---|---|
-| openwrt-25.12 | 0.73.2 | **0.77.1-1** |
+| openwrt-25.12 | 0.73.2 | **0.78.1-1** |
 
 ## Тестирование
 
 | Этап | Окружение |
 |---|---|
 | Сборка | OpenWrt SDK 25.12.5, x86_64 + mediatek/filogic (aarch64_cortex-a53) |
-| Запуск | OpenWrt 25.12.4 x86_64 VM: апгрейд 0.66.2 → 0.77.1, сервис procd running, CLI/daemon 0.77.1 |
+| Запуск | OpenWrt 25.12.4 x86_64 VM: апгрейд → 0.78.1, сервис procd running, CLI/daemon 0.78.1 |
 
 ## Лицензия
 

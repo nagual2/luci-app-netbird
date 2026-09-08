@@ -19,7 +19,7 @@ Prebuilt `apk` artifacts are produced by GitHub Actions from the sources in this
 
 ```sh
 # checksum published with each release
-sha256sum netbird-0.77.1-r1_x86_64.apk
+sha256sum netbird-0.78.1-r1_x86_64.apk
 
 # inspect package contents
 apk manifest /tmp/netbird.apk        # on the router

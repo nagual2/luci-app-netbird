@@ -35,6 +35,6 @@ After sync:
 |-------|-------|
 | Upstream branch | `openwrt-25.12` |
 | Upstream package version before bump | 0.73.2 ([PR #29863](https://github.com/openwrt/packages/pull/29863)) |
-| This repo version | 0.77.1-1 (`PKG_VERSION:=0.77.1`, `PKG_RELEASE:=1`) |
-| Upstream PR | [openwrt/packages#30370 — netbird: update to 0.77.1](https://github.com/openwrt/packages/pull/30370) |
-| Last sync | 2026-08-24 |
+| This repo version | 0.78.1-1 (`PKG_VERSION:=0.78.1`, `PKG_RELEASE:=1`) |
+| Upstream PR | [openwrt/packages#30406](https://github.com/openwrt/packages/pull/30406) (master), [#30370](https://github.com/openwrt/packages/pull/30370) (openwrt-25.12) — bump to 0.78.1 |
+| Last sync | 2026-09-08 |
