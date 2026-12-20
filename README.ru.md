@@ -1,16 +1,28 @@
-# netbird 0.78.1 для OpenWrt 25.x
+# netbird 0.85.2 для OpenWrt 25.x
+
+[![release](https://img.shields.io/github/v/tag/nagual2/luci-app-netbird?sort=semver&label=release)](https://github.com/nagual2/luci-app-netbird/releases)
+[![build-release](https://github.com/nagual2/luci-app-netbird/actions/workflows/build-release.yml/badge.svg)](https://github.com/nagual2/luci-app-netbird/actions/workflows/build-release.yml)
+[![netbird](https://img.shields.io/badge/netbird-0.85.2-0088CC)](https://github.com/netbirdio/netbird/releases/tag/v0.85.2)
+[![openwrt](https://img.shields.io/badge/OpenWrt-25.x-blue)](https://downloads.openwrt.org/)
+[![archs](https://img.shields.io/badge/arch-x86__64%20%7C%20aarch64__cortex--a53-brightgreen)](https://github.com/nagual2/luci-app-netbird/releases)
+[![license](https://img.shields.io/badge/license-BSD--3--Clause-blue)](NOTICE)
 
 [English](README.md) | **Русский** | [Deutsch](README.de.md)
 
-Автономный пакет OpenWrt, выделенный из [openwrt/packages `net/netbird`](https://github.com/openwrt/packages/tree/master/net/netbird) с обновлением версии до апстримной **[v0.78.1](https://github.com/netbirdio/netbird/releases/tag/v0.78.1)**.
+Автономный пакет OpenWrt, выделенный из [openwrt/packages `net/netbird`](https://github.com/openwrt/packages/tree/master/net/netbird) с обновлением версии до апстримной **[v0.85.2](https://github.com/netbirdio/netbird/releases/tag/v0.85.2)**.
 
 Готовые `apk`-пакеты — в разделе [Releases](../../releases).
 
 ## Зачем обновляться
 
-В v0.76.0 закрыта **локальная эскалация привилегий** в демоне ([GHSA-qcpp-8vwj-hhwr](https://github.com/netbirdio/netbird/security/advisories/GHSA-qcpp-8vwj-hhwr)): мир-writable IPC-сокет принимал любого вызывающего без аутентификации — любой локальный пользователь мог получить root через функцию SSH-сервера. Уязвимы все версии < 0.76.0.
+Пакет перепрыгивает сразу на **секьюрити-работу апстрима 0.85.0** (официальные фиды OpenWrt на момент написания — 0.82.0/0.85.1):
 
-Также: фикс порядка выражений в nftables route rules, fallback на per-IP ACL при недоступном `ipset`.
+- **#8441** — на userspace WireGuard-бэкендах пакеты шифровались *не тому пиру*;
+- **#8457** — роутинг IP-фрагментов в обход peer-ACL — доступ к локальным сервисам роутера;
+- **#8454** — IPv6-трафик пиров проходил firewall, когда у интерфейса нет IPv6-адреса оверлея;
+- удалена уязвимая зависимость `pion/dtls` (GO-2026-4479).
+
+Также в 0.84.x: пиры с истёкшим логином больше не раздаются через network map, SSH-сервер больше не активируется DROP-правилами, фикс DNAT/prerouting для опубликованных портов контейнеров (#8433).
 
 ## Установка (OpenWrt 25.x / apk)
 
@@ -64,7 +76,8 @@ CI собирает обе архитектуры на каждый push в `mai
 
 | Ветка | Стоковая версия | Этот репо |
 |---|---|---|
-| openwrt-25.12 | 0.73.2 | **0.78.1-1** |
+| master | 0.85.1 | **0.85.2-1** |
+| openwrt-25.12 | 0.82.0 | **0.85.2-1** |
 
 ## Тестирование
 

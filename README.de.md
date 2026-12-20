@@ -1,16 +1,28 @@
-# netbird 0.78.1 für OpenWrt 25.x
+# netbird 0.85.2 für OpenWrt 25.x
+
+[![release](https://img.shields.io/github/v/tag/nagual2/luci-app-netbird?sort=semver&label=release)](https://github.com/nagual2/luci-app-netbird/releases)
+[![build-release](https://github.com/nagual2/luci-app-netbird/actions/workflows/build-release.yml/badge.svg)](https://github.com/nagual2/luci-app-netbird/actions/workflows/build-release.yml)
+[![netbird](https://img.shields.io/badge/netbird-0.85.2-0088CC)](https://github.com/netbirdio/netbird/releases/tag/v0.85.2)
+[![openwrt](https://img.shields.io/badge/OpenWrt-25.x-blue)](https://downloads.openwrt.org/)
+[![archs](https://img.shields.io/badge/arch-x86__64%20%7C%20aarch64__cortex--a53-brightgreen)](https://github.com/nagual2/luci-app-netbird/releases)
+[![license](https://img.shields.io/badge/license-BSD--3--Clause-blue)](NOTICE)
 
 [English](README.md) | [Русский](README.ru.md) | **Deutsch**
 
-Eigenständiges OpenWrt-Paket, extrahiert aus [openwrt/packages `net/netbird`](https://github.com/openwrt/packages/tree/master/net/netbird), mit aktualisierter Version auf Upstream **[v0.78.1](https://github.com/netbirdio/netbird/releases/tag/v0.78.1)**.
+Eigenständiges OpenWrt-Paket, extrahiert aus [openwrt/packages `net/netbird`](https://github.com/openwrt/packages/tree/master/net/netbird), mit aktualisierter Version auf Upstream **[v0.85.2](https://github.com/netbirdio/netbird/releases/tag/v0.85.2)**.
 
 Fertige `apk`-Pakete finden sich in den [Releases](../../releases).
 
 ## Warum aktualisieren?
 
-Upstream v0.76.0 behebt eine **lokale Privilegien-Eskalation** im Daemon ([GHSA-qcpp-8vwj-hhwr](https://github.com/netbirdio/netbird/security/advisories/GHSA-qcpp-8vwj-hhwr)): Der world-writable IPC-Socket akzeptierte jeden Aufrufer ohne Authentifizierung — jeder lokale Benutzer konnte über die SSH-Server-Funktion Root erlangen. Alle Versionen < 0.76.0 sind betroffen.
+Das Paket springt direkt auf die **Sicherheitsarbeit von Upstream 0.85.0** (die offiziellen OpenWrt-Feeds stehen beim Verfassen auf 0.82.0/0.85.1):
 
-Außerdem: Fix der nftables-Ausdrucksreihenfolge bei Route-Rules sowie Fallback auf per-IP-ACLs, wenn `ipset` nicht verfügbar ist.
+- **#8441** — auf Userspace-WireGuard-Backends konnten Pakete für den *falschen Peer* versiegelt werden;
+- **#8457** — geroutete IP-Fragmente konnten Peer-ACLs umgehen und lokale Dienste auf dem Router erreichen;
+- **#8454** — IPv6-Verkehr von Peers passierte die Firewall, wenn das Interface keine IPv6-Overlay-Adresse hatte;
+- die anfällige Abhängigkeit `pion/dtls` wurde entfernt (GO-2026-4479).
+
+Auch in 0.84.x: Peers mit abgelaufenem Login werden nicht mehr über die Network Map verteilt, der SSH-Server wird nicht mehr durch DROP-Regeln aktiviert, DNAT/Prerouting-Fix für veröffentlichte Container-Ports (#8433).
 
 ## Installation (OpenWrt 25.x / apk)
 
@@ -64,7 +76,8 @@ Stand der Synchronisation und offener PR: siehe [UPSTREAM.md](UPSTREAM.md).
 
 | Zweig | Standard-Version | Dieses Repo |
 |---|---|---|
-| openwrt-25.12 | 0.73.2 | **0.78.1-1** |
+| master | 0.85.1 | **0.85.2-1** |
+| openwrt-25.12 | 0.82.0 | **0.85.2-1** |
 
 ## Getestet
 
