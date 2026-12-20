@@ -84,7 +84,9 @@ CI собирает обе архитектуры на каждый push в `mai
 | Этап | Окружение |
 |---|---|
 | Сборка | OpenWrt SDK 25.12.5, x86_64 + mediatek/filogic (aarch64_cortex-a53) |
-| Запуск | OpenWrt 25.12.4 x86_64 VM: апгрейд → 0.78.1, сервис procd running, CLI/daemon 0.78.1 |
+| Запуск | OpenWrt 25.12.4 x86_64 VM: апгрейд → 0.85.2, сервис procd running, CLI/daemon 0.85.2 |
+
+Примечание: после апгрейда через `apk add` работающий демон остаётся на старом бинарнике — нужен один рестарт: `/etc/init.d/netbird restart`.
 
 ## Лицензия
 

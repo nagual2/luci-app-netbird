@@ -84,7 +84,9 @@ Stand der Synchronisation und offener PR: siehe [UPSTREAM.md](UPSTREAM.md).
 | Phase | Umgebung |
 |---|---|
 | Kompilieren | OpenWrt SDK 25.12.5, x86_64 + mediatek/filogic (aarch64_cortex-a53) |
-| Ausführen | OpenWrt 25.12.4 x86_64 VM: Upgrade → 0.78.1, procd-Dienst läuft, CLI/Daemon melden 0.78.1 |
+| Ausführen | OpenWrt 25.12.4 x86_64 VM: Upgrade → 0.85.2, procd-Dienst läuft, CLI/Daemon melden 0.85.2 |
+
+Hinweis: nach dem `apk add`-Upgrade läuft der Daemon weiter mit dem alten Binary — einmal neu starten: `/etc/init.d/netbird restart`.
 
 ## Lizenz
 
